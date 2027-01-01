@@ -1,0 +1,10 @@
+{
+  "app": {
+    "[project]/apps/admin/app/[[...view]]/page": [],
+    "[project]/apps/admin/app/_not-found/page": [],
+    "[project]/apps/admin/app/sign-in/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

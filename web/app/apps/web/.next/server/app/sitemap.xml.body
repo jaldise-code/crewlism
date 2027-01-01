@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://next-public-app-url.invalid</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/product</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/features</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/integrations</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/pricing</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/open-source</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/sign-up</loc>
+</url>
+<url>
+<loc>https://next-public-app-url.invalid/sign-in</loc>
+</url>
+</urlset>

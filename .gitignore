@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+.DS_Store

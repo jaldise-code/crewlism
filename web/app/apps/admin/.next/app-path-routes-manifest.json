@@ -1,0 +1,7 @@
+{
+  "/[[...view]]/page": "/[[...view]]",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/icon.png/route": "/icon.png",
+  "/sign-in/page": "/sign-in"
+}

@@ -1,0 +1,118 @@
+# Crewlism on one server of its own, with automatic HTTPS:
+#   docker compose -f docker-compose.server.yml up -d --build
+# On Coolify, or behind your own proxy, use docker-compose.yml instead.
+# Add `--profile monitoring` for Prometheus on 127.0.0.1:9090.
+name: crewlism
+
+x-defaults: &defaults
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+x-api: &api
+  <<: *defaults
+  build: ./api
+  image: crewlism-api
+  env_file: .env
+  environment:
+    ENVIRONMENT: production
+    REDIS_URL: redis://redis:6379/0
+    TRUSTED_PROXY: "true"
+    VOICE_URL: http://voice:8200
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp]
+  depends_on: [redis]
+
+x-web: &web
+  <<: *defaults
+  image: crewlism-web
+  build: ./web
+  cap_drop: [ALL]
+
+x-public: &public
+  NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL:?Fill in .env first}
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Fill in .env first}
+  NEXT_PUBLIC_API_URL: ${API_URL:?Fill in .env first}
+  NEXT_PUBLIC_APP_URL: ${APP_URL:?Fill in .env first}
+  NEXT_PUBLIC_DOCS_URL: ${DOCS_URL:?Fill in .env first}
+
+services:
+  caddy:
+    <<: *defaults
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Enter your four domains in .env}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?Enter your four domains in .env}
+      DOCS_DOMAIN: ${DOCS_DOMAIN:?Enter your four domains in .env}
+      API_DOMAIN: ${API_DOMAIN:?Enter your four domains in .env}
+      ACME_OPTION: ${ACME_EMAIL:+email ${ACME_EMAIL}}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web, admin, docs, api]
+
+  web:
+    <<: *web
+    environment:
+      <<: *public
+      APP: web
+      NEXT_PUBLIC_DEMO_AGENT_ID: ${NEXT_PUBLIC_DEMO_AGENT_ID:-}
+      NEXT_PUBLIC_FIREBASE_API_KEY: ${NEXT_PUBLIC_FIREBASE_API_KEY:-}
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${NEXT_PUBLIC_FIREBASE_PROJECT_ID:-}
+      NEXT_PUBLIC_FIREBASE_SENDER_ID: ${NEXT_PUBLIC_FIREBASE_SENDER_ID:-}
+      NEXT_PUBLIC_FIREBASE_APP_ID: ${NEXT_PUBLIC_FIREBASE_APP_ID:-}
+      NEXT_PUBLIC_FIREBASE_VAPID_KEY: ${NEXT_PUBLIC_FIREBASE_VAPID_KEY:-}
+
+  admin:
+    <<: *web
+    environment: { <<: *public, APP: admin }
+
+  docs:
+    <<: *web
+    environment: { <<: *public, APP: developer-portal }
+
+  api:
+    <<: *api
+
+  worker:
+    <<: *api
+    command: ["python", "-m", "crewlism_api.worker"]
+    # Lets a running job finish before an update stops the worker.
+    stop_grace_period: 60s
+    healthcheck: { disable: true } # it serves no pages
+    depends_on:
+      api: { condition: service_healthy }
+
+  # The built-in voice for calls. Calls fall back to the visitor's browser voice while it is down.
+  voice:
+    <<: *defaults
+    image: crewlism-voice
+    build: ./voice
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: ["/tmp:exec,size=64m"] # the pronunciation library is loaded from here
+    mem_limit: 2g
+
+  redis:
+    <<: *defaults
+    image: redis:8-alpine
+    # Holds rate-limit counters only, so nothing needs to survive a restart.
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+
+  prometheus:
+    <<: *defaults
+    profiles: [monitoring]
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+
+volumes:
+  caddy_data:
+  caddy_config:
+  prometheus_data:

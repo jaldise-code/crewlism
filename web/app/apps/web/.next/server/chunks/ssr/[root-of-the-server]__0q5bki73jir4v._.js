@@ -1,0 +1,3 @@
+module.exports=[47701,a=>{"use strict";var b=a.i(7997),c=a.i(77908),d=a.i(87412);a.s(["default",0,async function({params:a}){let{userId:e}=await (0,c.T)();return(0,b.jsx)(d.AcceptInvite,{token:(await a).token,signedIn:!!e})},"metadata",0,{title:"Join a workspace",referrer:"no-referrer"}])},54944,a=>{"use strict";let b={src:a.i(54388).default,width:96,height:96};a.s(["default",0,b])},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},96232,function(a){a.n(a.i(47701))},54388,a=>{a.v("/_next/static/media/icon.2j00ldjmsy8wy.png"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0q5bki73jir4v._.js.map

@@ -1,0 +1,53 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1fzdt9kjmswpn.js"
+3:I[29561,["$2"],"THEME_SCRIPT"]
+4:I[29561,["$2"],"ToastProvider"]
+5:I[8907,["$2"],"MobileNav"]
+6:I[22016,["$2"],""]
+7:I[29561,["$2"],"Logo"]
+8:I[29561,["$2"],"ThemeToggle"]
+9:I[29561,["$2"],"ButtonLink"]
+a:I[8907,["$2"],"Nav"]
+b:I[39756,["$2"],"default"]
+c:I[37457,["$2"],"default"]
+13:I[29561,["$2"],"CopyButton"]
+14:I[29561,["$2"],"Code"]
+15:I[29561,["$2"],"TableWrap"]
+27:"ViewportBoundary"
+28:I[97367,["$2"],"$27"]
+29:"MetadataBoundary"
+2a:I[97367,["$2"],"$29"]
+2b:"$Sreact.suspense"
+2c:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/3khk8e0lo47c9.css","style"]
+e:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"children":[["$","h1",null,{"className":"text-[34px] leading-10 max-md:text-[28px]","children":"Webhooks"}],["$","p",null,{"className":"mt-2 mb-8 text-lg text-muted","children":"Receive signed events when something happens."}],[["$","p",null,{"children":"Add an HTTPS endpoint under Developer in your workspace and choose its events. The signing secret is shown once."}],["$","div",null,{"className":"my-4","children":[["$","div",null,{"className":"mb-2 flex items-center justify-between","children":[["$","span",null,{"className":"text-[13px] text-muted","children":"Payload"}],["$","$L13",null,{"text":"{\n  \"id\": \"7b0c…\",\n  \"event\": \"conversation.escalated\",\n  \"created_at\": \"2027-01-01T09:30:00+00:00\",\n  \"data\": { \"conversation_id\": \"…\" }\n}"}]]}],["$","$L14",null,{"label":"Payload","children":"{\n  \"id\": \"7b0c…\",\n  \"event\": \"conversation.escalated\",\n  \"created_at\": \"2027-01-01T09:30:00+00:00\",\n  \"data\": { \"conversation_id\": \"…\" }\n}"}]]}],["$","h2",null,{"id":"events","className":"mt-10 mb-3 scroll-mt-20 text-xl","children":"Events"}],["$","div",null,{"className":"my-4 rounded-card border border-line bg-surface","children":["$","$L15",null,{"label":"Webhook events","children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","Event",{"children":"Event"}],["$","th","Sent when",{"children":"Sent when"}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":["$","code","conversation.created",{"className":"font-mono text-[13px]","children":"conversation.created"}]}],"$L16"]}],"$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]]}]}],"$L20","$L21","$L22","$L23","$L24"]]}],null,"$L25"]}],"p":"$@26","v":null,"s":"$e"}}]]
+f:[["children",{"s":{"n":"slug","t":"oc","k":"webhooks","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$Lb",null,{"parallelRouterKey":"children","template":["$","$Lc",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3khk8e0lo47c9.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1fzdt9kjmswpn.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],["$","$L4",null,{"children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-surface focus:p-3","children":"Skip to content"}],["$","header",null,{"className":"sticky top-0 z-20 border-b border-line bg-surface","children":["$","div",null,{"className":"mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-6 max-md:px-4","children":[["$","$L5",null,{}],["$","$L6",null,{"href":"/","className":"flex items-center gap-3","children":[["$","$L7",null,{"className":"h-6"}],["$","span",null,{"className":"text-muted","children":"Docs"}]]}],["$","span",null,{"className":"ml-auto"}],["$","$L8",null,{}],["$","$L9",null,{"size":"sm","href":"https://next-public-app-url.invalid/w","children":"Open workspace"}]]}]}],["$","div",null,{"className":"mx-auto grid max-w-[1200px] gap-12 px-6 max-md:px-4 lg:grid-cols-[200px_minmax(0,1fr)]","children":[["$","aside",null,{"className":"-mx-2.5 px-2.5 sticky top-14 hidden h-[calc(100dvh-56px)] overflow-y-auto py-8 lg:block","children":["$","$La",null,{}]}],["$","main",null,{"id":"main","className":"min-w-0 max-w-[760px] py-10","children":["$","$Lb",null,{"parallelRouterKey":"children","template":["$","$Lc",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}]]}]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Webhooks | Crewlism docs"}],["$","meta","1",{"name":"description","content":"Receive signed events when something happens."}],["$","link","2",{"rel":"icon","href":"/icon.png?icon.2j00ldjmsy8wy.png","sizes":"96x96","type":"image/png"}],["$","$L2c","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2d","v":null,"s":"$e"}},"u":"$@2e","b":"XjKdfulNp8KdHD4F2pS4o"}
+2f:I[97367,["$2"],"OutletBoundary"]
+16:["$","td","1",{"children":"A visitor starts a chat"}]
+17:["$","tr","1",{"children":[["$","td","0",{"children":["$","code","conversation.escalated",{"className":"font-mono text-[13px]","children":"conversation.escalated"}]}],["$","td","1",{"children":"A chat needs a person"}]]}]
+18:["$","tr","2",{"children":[["$","td","0",{"children":["$","code","conversation.resolved",{"className":"font-mono text-[13px]","children":"conversation.resolved"}]}],["$","td","1",{"children":"A chat is resolved"}]]}]
+19:["$","tr","3",{"children":[["$","td","0",{"children":["$","code","action.requested",{"className":"font-mono text-[13px]","children":"action.requested"}]}],["$","td","1",{"children":"An action waits for approval"}]]}]
+1a:["$","tr","4",{"children":[["$","td","0",{"children":["$","code","employee.failed",{"className":"font-mono text-[13px]","children":"employee.failed"}]}],["$","td","1",{"children":"An AI employee can't answer"}]]}]
+1b:["$","tr","5",{"children":[["$","td","0",{"children":["$","code","knowledge.indexed",{"className":"font-mono text-[13px]","children":"knowledge.indexed"}]}],["$","td","1",{"children":"A source finishes indexing"}]]}]
+1c:["$","tr","6",{"children":[["$","td","0",{"children":["$","code","knowledge.failed",{"className":"font-mono text-[13px]","children":"knowledge.failed"}]}],["$","td","1",{"children":"A source can't be indexed"}]]}]
+1d:["$","tr","7",{"children":[["$","td","0",{"children":["$","code","deployment.verified",{"className":"font-mono text-[13px]","children":"deployment.verified"}]}],["$","td","1",{"children":"An installation check passes"}]]}]
+1e:["$","tr","8",{"children":[["$","td","0",{"children":["$","code","deployment.failed",{"className":"font-mono text-[13px]","children":"deployment.failed"}]}],["$","td","1",{"children":"An installation check fails"}]]}]
+1f:["$","tr","9",{"children":[["$","td","0",{"children":["$","code","usage.threshold",{"className":"font-mono text-[13px]","children":"usage.threshold"}]}],["$","td","1",{"children":"Usage passes your alert level"}]]}]
+20:["$","h2",null,{"id":"check-the-signature","className":"mt-10 mb-3 scroll-mt-20 text-xl","children":"Check the signature"}]
+21:["$","p",null,{"children":["Every request has a ",["$","code","Crewlism-Signature",{"className":"font-mono text-[13px]","children":"Crewlism-Signature"}]," header with a timestamp and an HMAC-SHA512 of ",["$","code","timestamp.body",{"className":"font-mono text-[13px]","children":"timestamp.body"}],". Use the raw body, and reject timestamps older than five minutes."]}]
+22:["$","div",null,{"className":"my-4","children":[["$","div",null,{"className":"mb-2 flex items-center justify-between","children":[["$","span",null,{"className":"text-[13px] text-muted","children":"Node.js"}],["$","$L13",null,{"text":"import { createHmac, timingSafeEqual } from \"node:crypto\";\n\nexport function verify(rawBody, header, secret) {\n  const { t, v1 } = Object.fromEntries(header.split(\",\").map((part) => part.split(\"=\")));\n  const expected = createHmac(\"sha512\", secret).update(`${t}.${rawBody}`).digest();\n  const received = Buffer.from(v1, \"hex\");\n  const fresh = Math.abs(Date.now() / 1000 - Number(t)) < 300;\n  return fresh && received.length === expected.length && timingSafeEqual(received, expected);\n}"}]]}],["$","$L14",null,{"label":"Node.js","children":"import { createHmac, timingSafeEqual } from \"node:crypto\";\n\nexport function verify(rawBody, header, secret) {\n  const { t, v1 } = Object.fromEntries(header.split(\",\").map((part) => part.split(\"=\")));\n  const expected = createHmac(\"sha512\", secret).update(`${t}.${rawBody}`).digest();\n  const received = Buffer.from(v1, \"hex\");\n  const fresh = Math.abs(Date.now() / 1000 - Number(t)) < 300;\n  return fresh && received.length === expected.length && timingSafeEqual(received, expected);\n}"}]]}]
+23:["$","h2",null,{"id":"retries","className":"mt-10 mb-3 scroll-mt-20 text-xl","children":"Retries"}]
+24:["$","p",null,{"children":["Answer with any 2xx status within 10 seconds. Anything else is retried with growing delays. The same event can arrive twice, so use ",["$","code","id",{"className":"font-mono text-[13px]","children":"id"}]," to skip repeats."]}]
+25:["$","$L2f",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@30"}]}]
+e:300
+30:null
+2e:true
+e:C
+10:"$undefined"
+d:"$undefined"
+2d:"$undefined"
+26:"$undefined"

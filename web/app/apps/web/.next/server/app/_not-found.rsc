@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:"/_next/static/chunks/2ijq5rwojvlhu.js"
+4:I[29561,["$2","$3"],"THEME_SCRIPT"]
+5:I[29561,["$2","$3"],"ToastProvider"]
+6:I[39756,["$2","$3"],"default"]
+7:"/_next/static/chunks/1rc7cv100_ffr.js"
+8:I[836,["$2","$3","$7"],"default"]
+9:I[37457,["$2","$3"],"default"]
+a:I[29561,["$2","$3"],"Logo"]
+b:I[29561,["$2","$3"],"ButtonLink"]
+f:I[97367,["$2","$3"],"OutletBoundary"]
+10:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2","$3"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2","$3"],"$15"]
+18:I[68027,["$2","$3"],"default",1]
+:HL["/_next/static/chunks/1f-s9xfj9q0yw.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto flex min-h-dvh max-w-lg flex-col items-start justify-center gap-4 px-6","children":[["$","$La",null,{}],["$","h1",null,{"className":"mt-4 text-3xl","children":"We can't find that page"}],["$","p",null,{"className":"text-muted","children":"The address may be wrong, or you may not have access to that workspace."}],["$","div",null,{"className":"flex gap-3","children":[["$","$Lb",null,{"href":"/w","variant":"primary","children":"Go to my workspaces"}],["$","$Lb",null,{"href":"/","children":"Home"}]]}]]}],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1f-s9xfj9q0yw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2ijq5rwojvlhu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$4"}}],["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$8","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/1rc7cv100_ffr.js","async":true,"nonce":"$undefined"}]],"template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"mx-auto flex min-h-dvh max-w-lg flex-col items-start justify-center gap-4 px-6","children":[["$","$La",null,{}],["$","h1",null,{"className":"mt-4 text-3xl","children":"We can't find that page"}],["$","p",null,{"className":"text-muted","children":"The address may be wrong, or you may not have access to that workspace."}],["$","div",null,{"className":"flex gap-3","children":[["$","$Lb",null,{"href":"/w","variant":"primary","children":"Go to my workspaces"}],["$","$Lb",null,{"href":"/","children":"Home"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1f-s9xfj9q0yw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qvsNETPWhEIR7Qp4hQIE8"}
+d:C
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f7f5ef","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#171717","media":"(prefers-color-scheme: dark)"}]]
+19:I[27201,["$2","$3"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Page not found | Crewlism"}],["$","meta","1",{"name":"description","content":"Create an AI employee that answers from your own documents, works inside the limits you set, and hands over to your team when it should."}],["$","meta","2",{"property":"og:title","content":"Page not found | Crewlism"}],["$","meta","3",{"property":"og:description","content":"Create an AI employee that answers from your own documents, works inside the limits you set, and hands over to your team when it should."}],["$","meta","4",{"property":"og:site_name","content":"Crewlism"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"Page not found | Crewlism"}],["$","meta","8",{"name":"twitter:description","content":"Create an AI employee that answers from your own documents, works inside the limits you set, and hands over to your team when it should."}],["$","link","9",{"rel":"icon","href":"/icon.png?icon.2j00ldjmsy8wy.png","sizes":"96x96","type":"image/png"}],["$","$L19","10",{}]]

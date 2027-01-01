@@ -1,0 +1,18 @@
+groups:
+  - name: crewlism
+    rules:
+      - alert: ApiDown
+        expr: up{job="crewlism-api"} == 0
+        for: 2m
+        annotations: { summary: "The API or its database isn't answering." }
+      - alert: WorkerBehind
+        expr: crewlism_oldest_job_seconds > 300
+        for: 5m
+        annotations: { summary: "Background jobs have waited over 5 minutes. Check the worker." }
+      - alert: JobsFailing
+        expr: sum(crewlism_jobs{status="failed"}) - sum(crewlism_jobs{status="failed"} offset 1h) > 5
+        annotations: { summary: "More than 5 jobs failed in the last hour. See Background jobs in the admin console." }
+      - alert: ServerNeedsAttention
+        expr: sum(crewlism_runtimes{state=~"failed|unhealthy"}) > 0
+        for: 10m
+        annotations: { summary: "A customer's dedicated server failed or stopped reporting." }

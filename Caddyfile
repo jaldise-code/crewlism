@@ -1,0 +1,28 @@
+{
+	{$ACME_OPTION}
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$ADMIN_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy admin:3000
+}
+
+{$DOCS_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy docs:3000
+}
+
+{$API_DOMAIN} {
+	# Internal counters, for Prometheus only.
+	respond /metrics 404
+	request_body {
+		max_size 25MB
+	}
+	# No compression here, so streamed answers arrive word by word.
+	reverse_proxy api:8000
+}

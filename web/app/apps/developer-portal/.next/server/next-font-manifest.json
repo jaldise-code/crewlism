@@ -1,0 +1,9 @@
+{
+  "app": {
+    "[project]/apps/developer-portal/app/[[...slug]]/page": [],
+    "[project]/apps/developer-portal/app/_not-found/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

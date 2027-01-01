@@ -1,0 +1,164 @@
+# documentation: https://github.com/jaldise-code/crewlism
+# slogan: AI employees that answer your customers in chat and calls.
+# category: ai
+# tags: ai,chat,support,voice,widget
+# port: 3000
+
+# Crewlism for Coolify, or any server that already has a proxy for HTTPS. Nothing here opens a port itself.
+# Coolify fills in every SERVICE_ value: the four addresses and the two encryption keys.
+# The steps are in the public guide, COOLIFY.md.
+services:
+  web:
+    image: crewlism-web
+    build: ./web
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_WEB_3000
+      - APP=web
+      - NEXT_PUBLIC_SUPABASE_URL=${SUPABASE_URL:?}
+      - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY:?}
+      - NEXT_PUBLIC_APP_URL=${APP_URL:-${SERVICE_URL_WEB}}
+      - NEXT_PUBLIC_API_URL=${API_URL:-${SERVICE_URL_API}}
+      - NEXT_PUBLIC_DOCS_URL=${DOCS_URL:-${SERVICE_URL_DOCS}}
+      - NEXT_PUBLIC_DEMO_AGENT_ID=${NEXT_PUBLIC_DEMO_AGENT_ID:-}
+      - NEXT_PUBLIC_FIREBASE_API_KEY=${NEXT_PUBLIC_FIREBASE_API_KEY:-}
+      - NEXT_PUBLIC_FIREBASE_PROJECT_ID=${NEXT_PUBLIC_FIREBASE_PROJECT_ID:-}
+      - NEXT_PUBLIC_FIREBASE_SENDER_ID=${NEXT_PUBLIC_FIREBASE_SENDER_ID:-}
+      - NEXT_PUBLIC_FIREBASE_APP_ID=${NEXT_PUBLIC_FIREBASE_APP_ID:-}
+      - NEXT_PUBLIC_FIREBASE_VAPID_KEY=${NEXT_PUBLIC_FIREBASE_VAPID_KEY:-}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  admin:
+    image: crewlism-web
+    build: ./web
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_ADMIN_3000
+      - APP=admin
+      - NEXT_PUBLIC_SUPABASE_URL=${SUPABASE_URL:?}
+      - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY:?}
+      - NEXT_PUBLIC_APP_URL=${APP_URL:-${SERVICE_URL_WEB}}
+      - NEXT_PUBLIC_API_URL=${API_URL:-${SERVICE_URL_API}}
+      - NEXT_PUBLIC_DOCS_URL=${DOCS_URL:-${SERVICE_URL_DOCS}}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  docs:
+    image: crewlism-web
+    build: ./web
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_DOCS_3000
+      - APP=developer-portal
+      - NEXT_PUBLIC_SUPABASE_URL=${SUPABASE_URL:?}
+      - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY:?}
+      - NEXT_PUBLIC_APP_URL=${APP_URL:-${SERVICE_URL_WEB}}
+      - NEXT_PUBLIC_API_URL=${API_URL:-${SERVICE_URL_API}}
+      - NEXT_PUBLIC_DOCS_URL=${DOCS_URL:-${SERVICE_URL_DOCS}}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Brings the database up to date each time it starts, then serves the API.
+  api:
+    image: crewlism-api
+    build: ./api
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_API_8000
+      - ENVIRONMENT=production
+      - INSTALLATION_TYPE=${INSTALLATION_TYPE:-own}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:?}
+      - SUPABASE_URL=${SUPABASE_URL:?}
+      - SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY:?}
+      - SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY:?}
+      - DATABASE_URL=${DATABASE_URL:?}
+      - CREDENTIAL_KEYS=${CREDENTIAL_KEYS:-1:${SERVICE_REALBASE64_32_CREDENTIALS}}
+      - SESSION_SIGNING_KEY=${SESSION_SIGNING_KEY:-${SERVICE_REALBASE64_32_SESSION}}
+      - APP_URL=${APP_URL:-${SERVICE_URL_WEB}}
+      - ADMIN_URL=${ADMIN_URL:-${SERVICE_URL_ADMIN}}
+      - DOCS_URL=${DOCS_URL:-${SERVICE_URL_DOCS}}
+      - API_URL=${API_URL:-${SERVICE_URL_API}}
+      - TRUSTED_PROXY=true
+      - REDIS_URL=redis://redis:6379/0
+      - VOICE_URL=http://voice:8200
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - PLATFORM_AI_PROVIDER=${PLATFORM_AI_PROVIDER:-}
+      - PLATFORM_AI_BASE_URL=${PLATFORM_AI_BASE_URL:-}
+      - PLATFORM_AI_KEY=${PLATFORM_AI_KEY:-}
+      - PLATFORM_AI_MODEL=${PLATFORM_AI_MODEL:-}
+      - FCM_SERVICE_ACCOUNT_B64=${FCM_SERVICE_ACCOUNT_B64:-}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+    depends_on: [redis]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  worker:
+    image: crewlism-api
+    build: ./api
+    restart: unless-stopped
+    command: ["python", "-m", "crewlism_api.worker"]
+    environment:
+      # The same settings as the API.
+      - ENVIRONMENT=production
+      - INSTALLATION_TYPE=${INSTALLATION_TYPE:-own}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:?}
+      - SUPABASE_URL=${SUPABASE_URL:?}
+      - SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY:?}
+      - SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY:?}
+      - DATABASE_URL=${DATABASE_URL:?}
+      - CREDENTIAL_KEYS=${CREDENTIAL_KEYS:-1:${SERVICE_REALBASE64_32_CREDENTIALS}}
+      - SESSION_SIGNING_KEY=${SESSION_SIGNING_KEY:-${SERVICE_REALBASE64_32_SESSION}}
+      - APP_URL=${APP_URL:-${SERVICE_URL_WEB}}
+      - ADMIN_URL=${ADMIN_URL:-${SERVICE_URL_ADMIN}}
+      - DOCS_URL=${DOCS_URL:-${SERVICE_URL_DOCS}}
+      - API_URL=${API_URL:-${SERVICE_URL_API}}
+      - TRUSTED_PROXY=true
+      - REDIS_URL=redis://redis:6379/0
+      - VOICE_URL=http://voice:8200
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - PLATFORM_AI_PROVIDER=${PLATFORM_AI_PROVIDER:-}
+      - PLATFORM_AI_BASE_URL=${PLATFORM_AI_BASE_URL:-}
+      - PLATFORM_AI_KEY=${PLATFORM_AI_KEY:-}
+      - PLATFORM_AI_MODEL=${PLATFORM_AI_MODEL:-}
+      - FCM_SERVICE_ACCOUNT_B64=${FCM_SERVICE_ACCOUNT_B64:-}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+    # The worker serves no pages, so the check the API uses doesn't apply.
+    healthcheck: { disable: true }
+    # Lets a running job finish before an update stops the worker.
+    stop_grace_period: 60s
+    depends_on:
+      api: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # The built-in voice for calls. Without it, calls use the visitor's browser voice. Needs about 1 GB of memory.
+  voice:
+    image: crewlism-voice
+    build: ./voice
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:exec,size=64m"]
+    mem_limit: 2g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Holds rate-limit counters only, so nothing needs to survive a restart.
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]

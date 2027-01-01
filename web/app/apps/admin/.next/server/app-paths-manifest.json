@@ -1,0 +1,7 @@
+{
+  "/[[...view]]/page": "app/[[...view]]/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/icon.png/route": "app/icon.png/route.js",
+  "/sign-in/page": "app/sign-in/page.js"
+}

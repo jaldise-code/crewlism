@@ -1,0 +1,3 @@
+module.exports=[19369,a=>{"use strict";let b=a.i(87412).NewWorkspace;a.s(["default",0,b,"metadata",0,{title:"Create a workspace"}])},54944,a=>{"use strict";let b={src:a.i(54388).default,width:96,height:96};a.s(["default",0,b])},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},69550,function(a){a.n(a.i(19369))},54388,a=>{a.v("/_next/static/media/icon.2j00ldjmsy8wy.png"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__068qzwywt1mva._.js.map

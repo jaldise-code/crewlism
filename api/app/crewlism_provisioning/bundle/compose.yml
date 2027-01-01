@@ -1,0 +1,25 @@
+# Runs on a customer's dedicated server. Values come from /opt/crewlism/.env, written at first boot.
+# bootstrap.sh starts this only when RUNTIME_IMAGE is set.
+name: crewlism
+
+services:
+  runtime:
+    image: ${RUNTIME_IMAGE}
+    restart: unless-stopped
+    environment:
+      INSTANCE_ID: ${INSTANCE_ID}
+      CONTROL_PLANE_URL: ${CONTROL_PLANE_URL}
+      RUNTIME_TOKEN: ${RUNTIME_TOKEN}
+    volumes:
+      - runtime_data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+
+volumes:
+  runtime_data:
+    name: crewlism_runtime_data

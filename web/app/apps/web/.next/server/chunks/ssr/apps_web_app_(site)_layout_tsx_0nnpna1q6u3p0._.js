@@ -1,0 +1,3 @@
+module.exports=[1674,a=>{"use strict";var b=a.i(7997),c=a.i(87575);a.s(["default",0,function({children:a}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("a",{href:"#content",className:"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3",children:"Skip to content"}),(0,b.jsx)(c.SiteHeader,{}),(0,b.jsx)("main",{id:"content",children:a}),(0,b.jsx)(c.SiteFooter,{})]})}])},41664,function(a){a.n(a.i(1674))}];
+
+//# sourceMappingURL=apps_web_app_%28site%29_layout_tsx_0nnpna1q6u3p0._.js.map

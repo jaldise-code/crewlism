@@ -1,0 +1,17 @@
+
+self.addEventListener("push", (event) => {
+  let payload = {};
+  try { payload = event.data.json(); } catch {}
+  const n = payload.notification || {};
+  const link = (payload.fcmOptions && payload.fcmOptions.link) || (payload.data && payload.data.link) || "/w";
+  event.waitUntil(self.registration.showNotification(n.title || "Crewlism", { body: n.body || "", icon: "/brand/mark.png", data: { link } }));
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data.link, self.location.origin);
+  if (target.origin !== self.location.origin) return;
+  event.waitUntil(clients.matchAll({ type: "window" }).then((open) => {
+    const tab = open.find((c) => new URL(c.url).origin === target.origin);
+    return tab ? tab.focus().then(() => tab.navigate(target.href)) : clients.openWindow(target.href);
+  }));
+});
