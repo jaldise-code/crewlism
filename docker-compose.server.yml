@@ -12,7 +12,6 @@ x-defaults: &defaults
 x-api: &api
   <<: *defaults
   build: ./api
-  image: crewlism-api
   env_file: .env
   environment:
     ENVIRONMENT: production
@@ -26,7 +25,6 @@ x-api: &api
 
 x-web: &web
   <<: *defaults
-  image: crewlism-web
   build: ./web
   cap_drop: [ALL]
 
@@ -89,7 +87,6 @@ services:
   # The built-in voice for calls. Calls fall back to the visitor's browser voice while it is down.
   voice:
     <<: *defaults
-    image: crewlism-voice
     build: ./voice
     cap_drop: [ALL]
     read_only: true

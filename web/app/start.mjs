@@ -18,7 +18,13 @@ for (const name of [...addresses, "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", ...opt
   const plain = name.toLowerCase().replaceAll("_", "-");
   values.set(addresses.includes(name) ? `https://${plain}.invalid` : `${plain}-stand-in`, value);
 }
-if (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim().startsWith("sb_secret_")) problems.push("The publishable key is a secret key. Browsers can read it, so swap them.");
+/** Only a key that is known to be public may reach a browser. Older projects have a signed "anon" key instead of a publishable one. */
+function isPublic(key) {
+  if (key.startsWith("sb_publishable_")) return true;
+  try { return JSON.parse(Buffer.from(key.split(".")[1], "base64url")).role === "anon"; } catch { return false; }
+}
+const key = values.get("next-public-supabase-publishable-key-stand-in");
+if (key && !isPublic(key)) problems.push("The publishable key isn't a public key. Browsers can read it, so use the one that starts with sb_publishable_, or the anon key.");
 if (problems.length) {
   console.error(`Crewlism can't start:\n- ${problems.join("\n- ")}`);
   process.exit(1);
